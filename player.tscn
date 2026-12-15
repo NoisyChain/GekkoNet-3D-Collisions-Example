@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://uexxquseakar"]
+
+[ext_resource type="Script" uid="uid://cr0nrjgk0kx7s" path="res://player.gd" id="1"]
+[ext_resource type="PackedScene" uid="uid://bf0l64am7uiim" path="res://Models/lil_dude.tscn" id="2_onrkg"]
+[ext_resource type="Script" uid="uid://umcy5ajxkebb" path="res://addons/fixedphysicsgd/character_controller.gd" id="3_i3pqv"]
+
+[sub_resource type="CapsuleCollider" id="CapsuleCollider_nho35"]
+radius = 0.5
+height = 1.0
+raw_radius = 2147483648
+raw_height = 4294967296
+active = true
+position_offset = Vector3(0, 1, 0)
+raw_position_offset_y = 4294967296
+resource_local_to_scene = true
+
+[node name="Player" type="Node3D" unique_id=1178298983 node_paths=PackedStringArray("controller")]
+script = ExtResource("1")
+controller = NodePath("Controller")
+
+[node name="Graphics" parent="." unique_id=826770758 instance=ExtResource("2_onrkg")]
+
+[node name="Controller" type="FixedBody" parent="." unique_id=388666813]
+active = true
+colliders = Array[FixedCollider]([SubResource("CapsuleCollider_nho35")])
+process_mode = 4
+script = ExtResource("3_i3pqv")
+metadata/_custom_type_script = "uid://umcy5ajxkebb"
+
+[node name="GekkoSync" type="GekkoSync" parent="." unique_id=579709160]
+ignored = PackedStringArray("position", "rotation_degrees")
+
+[node name="GekkoSmoothing" type="GekkoSmoothing" parent="." unique_id=1957536479]
+visual = NodePath("../Graphics")
+blend_ticks = 2
+snap_distance = 2.0
